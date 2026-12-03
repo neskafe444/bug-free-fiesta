@@ -6,7 +6,28 @@
 <title>Creative Services</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: Arial, sans-serif; background: #f2f2f2; color: #333; }
+  body { font-family: Arial, sans-serif; background: #d1d5db; color: #333; transition: 0.3s; overflow-x: hidden; }
+  
+  .toolbar {
+    background: #fff; text-align: center; padding: 10px; border-bottom: 1px solid #ccc;
+    display: flex; justify-content: center; gap: 10px;
+  }
+  
+  .toolbar button {
+    background: none; border: 1px solid transparent; cursor: pointer; padding: 5px 10px;
+    display: flex; align-items: center; justify-content: center; border-radius: 4px; transition: 0.2s;
+  }
+  
+  .toolbar button:hover { border-color: #ccc; background: #f0f0f0; }
+  .toolbar button.active { border-color: #2b8ded; background: #eaf4ff; }
+  .toolbar svg { width: 24px; height: 24px; fill: #555; }
+  .toolbar button.active svg { fill: #2b8ded; }
+
+  .mockup {
+    background: #f2f2f2; margin: 0 auto; min-height: 100vh;
+    transition: width 0.4s ease; width: 100%; border-left: 1px solid #ccc; border-right: 1px solid #ccc;
+  }
+
   .container { max-width: 1000px; margin: 0 auto; padding: 50px 20px; }
   h1 { text-align: center; font-weight: normal; font-size: 36px; margin-bottom: 40px; }
   
@@ -33,74 +54,109 @@
   .card h2 { font-size: 20px; margin-bottom: 15px; }
   .card p { font-size: 14px; color: #666; line-height: 1.6; }
 
-  @media (max-width: 800px) {
-    .grid { grid-template-columns: repeat(2, 1fr); }
-    h1 { font-size: 30px; text-align: left; }
-  }
+  .mockup.laptop { width: 1024px; }
+  .mockup.laptop h1 { font-size: 34px; }
 
-  @media (max-width: 550px) {
-    .grid { grid-template-columns: 1fr; }
-    h1 { font-size: 24px; text-align: left; }
-    .container { padding: 30px 15px; }
-    .card { padding: 25px 20px; }
-  }
+  .mockup.tablet { width: 768px; }
+  .mockup.tablet .grid { grid-template-columns: repeat(2, 1fr); }
+  .mockup.tablet h1 { font-size: 30px; text-align: left; }
+
+  .mockup.mobile { width: 375px; }
+  .mockup.mobile .grid { grid-template-columns: 1fr; }
+  .mockup.mobile h1 { font-size: 24px; text-align: left; }
+  .mockup.mobile .container { padding: 30px 15px; }
+  .mockup.mobile .card { padding: 25px 20px; }
 </style>
 </head>
 <body>
 
-<div class="container">
-  <h1>We provide a wide range of creative services</h1>
-  
-  <div class="grid">
-    <div class="card">
-      <div class="icon">
-        <svg viewBox="0 0 24 24"><path d="M12 2a9 9 0 0 0-9 9c0 3.8 2.4 7.1 5.8 8.4.2.1.4.2.4.4v.2c0 1.1.9 2 2 2h1.6c1.1 0 2-.9 2-2v-.2c0-.2.2-.3.4-.4C18.6 18.1 21 14.8 21 11a9 9 0 0 0-9-9zm0 16c-3.9 0-7-3.1-7-7s3.1-7 7-7 7 3.1 7 7-3.1 7-7 7zm-1-11h2v4h-2zm0 6h2v2h-2z"/></svg>
-      </div>
-      <h2>Hight Quality</h2>
-      <p>Vitae suscipit tellus mauris a diam maecenas sed enim ut. Mauris augue neque gravida in fermentum. Praesent semper feugiat nibh sed pulvinar proin id venenatis.</p>
-    </div>
+<div class="toolbar">
+  <button onclick="setDevice('desktop', this)" class="active">
+    <svg viewBox="0 0 24 24"><path d="M21 2H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h7v2H8v2h8v-2h-2v-2h7c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H3V4h18v12z"/></svg>
+  </button>
+  <button onclick="setDevice('laptop', this)">
+    <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 12H4V6h16v10zm2 4H2v2h20v-2z"/></svg>
+  </button>
+  <button onclick="setDevice('tablet', this)">
+    <svg viewBox="0 0 24 24"><path d="M21 4H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-2 14H5V6h14v12z"/></svg>
+  </button>
+  <button onclick="setDevice('mobile', this)">
+    <svg viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>
+  </button>
+</div>
 
-    <div class="card">
-      <div class="icon">
-        <svg viewBox="0 0 24 24"><path d="M19.4 13c.1-.3.1-.7.1-1s0-.7-.1-1l2.1-1.6c.2-.1.2-.4.1-.6l-2-3.5c-.1-.2-.4-.3-.6-.2l-2.5 1c-.5-.4-1.1-.7-1.7-1l-.4-2.6c0-.2-.2-.4-.5-.4h-4c-.2 0-.4.2-.5.4l-.4 2.6c-.6.3-1.2.6-1.7 1l-2.5-1c-.2-.1-.5 0-.6.2l-2 3.5c-.1.2-.1.5.1.6L4.6 11c-.1.3-.1.7-.1 1s0 .7.1 1l-2.1 1.6c-.2.1-.2.4-.1.6l2 3.5c.1.2.4.3.6.2l2.5-1c.5.4 1.1.7 1.7 1l.4 2.6c0 .2.2.4.5.4h4c.2 0 .4-.2.5-.4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1c.2.1.5 0 .6-.2l2-3.5c.1-.2.1-.5-.1-.6L19.4 13zM12 15.5c-1.9 0-3.5-1.6-3.5-3.5s1.6-3.5 3.5-3.5 3.5 1.6 3.5 3.5-1.6 3.5-3.5 3.5z"/></svg>
+<div class="mockup" id="mockup">
+  <div class="container">
+    <h1>We provide a wide range of creative services</h1>
+    
+    <div class="grid">
+      <div class="card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2a9 9 0 0 0-9 9c0 3.8 2.4 7.1 5.8 8.4.2.1.4.2.4.4v.2c0 1.1.9 2 2 2h1.6c1.1 0 2-.9 2-2v-.2c0-.2.2-.3.4-.4C18.6 18.1 21 14.8 21 11a9 9 0 0 0-9-9zm0 16c-3.9 0-7-3.1-7-7s3.1-7 7-7 7 3.1 7 7-3.1 7-7 7zm-1-11h2v4h-2zm0 6h2v2h-2z"/></svg>
+        </div>
+        <h2>Hight Quality</h2>
+        <p>Vitae suscipit tellus mauris a diam maecenas sed enim ut. Mauris augue neque gravida in fermentum. Praesent semper feugiat nibh sed pulvinar proin id venenatis.</p>
       </div>
-      <h2>Creative Team</h2>
-      <p>Vitae suscipit tellus mauris a diam maecenas sed enim ut. Mauris augue neque gravida in fermentum. Praesent semper feugiat nibh sed pulvinar proin id venenatis.</p>
-    </div>
 
-    <div class="card">
-      <div class="icon">
-        <svg viewBox="0 0 24 24"><path d="M17 1H7c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zm0 18H7V5h10v14zm-5-2h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V7h2v2z"/></svg>
+      <div class="card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24"><path d="M19.4 13c.1-.3.1-.7.1-1s0-.7-.1-1l2.1-1.6c.2-.1.2-.4.1-.6l-2-3.5c-.1-.2-.4-.3-.6-.2l-2.5 1c-.5-.4-1.1-.7-1.7-1l-.4-2.6c0-.2-.2-.4-.5-.4h-4c-.2 0-.4.2-.5.4l-.4 2.6c-.6.3-1.2.6-1.7 1l-2.5-1c-.2-.1-.5 0-.6.2l-2 3.5c-.1.2-.1.5.1.6L4.6 11c-.1.3-.1.7-.1 1s0 .7.1 1l-2.1 1.6c-.2.1-.2.4-.1.6l2 3.5c.1.2.4.3.6.2l2.5-1c.5.4 1.1.7 1.7 1l.4 2.6c0 .2.2.4.5.4h4c.2 0 .4-.2.5-.4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1c.2.1.5 0 .6-.2l2-3.5c.1-.2.1-.5-.1-.6L19.4 13zM12 15.5c-1.9 0-3.5-1.6-3.5-3.5s1.6-3.5 3.5-3.5 3.5 1.6 3.5 3.5-1.6 3.5-3.5 3.5z"/></svg>
+        </div>
+        <h2>Creative Team</h2>
+        <p>Vitae suscipit tellus mauris a diam maecenas sed enim ut. Mauris augue neque gravida in fermentum. Praesent semper feugiat nibh sed pulvinar proin id venenatis.</p>
       </div>
-      <h2>Amazing Results</h2>
-      <p>Vitae suscipit tellus mauris a diam maecenas sed enim ut. Mauris augue neque gravida in fermentum. Praesent semper feugiat nibh sed pulvinar proin id venenatis.</p>
-    </div>
 
-    <div class="card">
-      <div class="icon">
-        <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+      <div class="card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24"><path d="M17 1H7c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zm0 18H7V5h10v14zm-5-2h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V7h2v2z"/></svg>
+        </div>
+        <h2>Amazing Results</h2>
+        <p>Vitae suscipit tellus mauris a diam maecenas sed enim ut. Mauris augue neque gravida in fermentum. Praesent semper feugiat nibh sed pulvinar proin id venenatis.</p>
       </div>
-      <h2>Best Pricing</h2>
-      <p>Vitae suscipit tellus mauris a diam maecenas sed enim ut. Mauris augue neque gravida in fermentum. Praesent semper feugiat nibh sed pulvinar proin id venenatis.</p>
-    </div>
 
-    <div class="card">
-      <div class="icon">
-        <svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5c-1.4 0-2.5-1.1-2.5-2.5s1.1-2.5 2.5-2.5 2.5 1.1 2.5 2.5-1.1 2.5-2.5 2.5z"/></svg>
+      <div class="card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+        </div>
+        <h2>Best Pricing</h2>
+        <p>Vitae suscipit tellus mauris a diam maecenas sed enim ut. Mauris augue neque gravida in fermentum. Praesent semper feugiat nibh sed pulvinar proin id venenatis.</p>
       </div>
-      <h2>Innovations</h2>
-      <p>Vitae suscipit tellus mauris a diam maecenas sed enim ut. Mauris augue neque gravida in fermentum. Praesent semper feugiat nibh sed pulvinar proin id venenatis.</p>
-    </div>
 
-    <div class="card">
-      <div class="icon">
-        <svg viewBox="0 0 24 24"><path d="M16 11c1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3 1.3 3 3 3zm-8 0c1.7 0 3-1.3 3-3S9.7 5 8 5 5 6.3 5 8s1.3 3 3 3zm0 2c-2.3 0-7 1.2-7 3.5V19h14v-2.5c0-2.3-4.7-3.5-7-3.5zm8 0c-.3 0-.6 0-.9.1 1.2.9 1.9 2 1.9 3.4V19h6v-2.5c0-2.3-4.7-3.5-7-3.5z"/></svg>
+      <div class="card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5c-1.4 0-2.5-1.1-2.5-2.5s1.1-2.5 2.5-2.5 2.5 1.1 2.5 2.5-1.1 2.5-2.5 2.5z"/></svg>
+        </div>
+        <h2>Innovations</h2>
+        <p>Vitae suscipit tellus mauris a diam maecenas sed enim ut. Mauris augue neque gravida in fermentum. Praesent semper feugiat nibh sed pulvinar proin id venenatis.</p>
       </div>
-      <h2>24/7 Support</h2>
-      <p>Vitae suscipit tellus mauris a diam maecenas sed enim ut. Mauris augue neque gravida in fermentum. Praesent semper feugiat nibh sed pulvinar proin id venenatis.</p>
+
+      <div class="card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24"><path d="M16 11c1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3 1.3 3 3 3zm-8 0c1.7 0 3-1.3 3-3S9.7 5 8 5 5 6.3 5 8s1.3 3 3 3zm0 2c-2.3 0-7 1.2-7 3.5V19h14v-2.5c0-2.3-4.7-3.5-7-3.5zm8 0c-.3 0-.6 0-.9.1 1.2.9 1.9 2 1.9 3.4V19h6v-2.5c0-2.3-4.7-3.5-7-3.5z"/></svg>
+        </div>
+        <h2>24/7 Support</h2>
+        <p>Vitae suscipit tellus mauris a diam maecenas sed enim ut. Mauris augue neque gravida in fermentum. Praesent semper feugiat nibh sed pulvinar proin id venenatis.</p>
+      </div>
     </div>
   </div>
 </div>
+
+<script>
+  function setDevice(device, btn) {
+    var mockup = document.getElementById('mockup');
+    var buttons = document.querySelectorAll('.toolbar button');
+    
+    mockup.className = 'mockup'; 
+    if (device !== 'desktop') {
+      mockup.classList.add(device);
+    }
+
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].classList.remove('active');
+    }
+    btn.classList.add('active');
+  }
+</script>
 
 </body>
 </html>
